@@ -39,7 +39,8 @@ Single services can also be booked without building a whole trip.
 - An Instagram contest runs separately on Instagram and is not mentioned on the site.
 
 ## Capabilities and Constraints
-- Static HTML/CSS/JS with no build step. Assets live in `/assets` and the Manrope variable font is self-hosted.
+- Static HTML/CSS/JS, packaged by `node scripts/build.mjs` into `dist/` with no dependencies. Assets live in `/assets` and the Manrope variable font is self-hosted.
+- Vercel supplies `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Production, Preview, and Development. The build generates the browser's `config.js` from those settings and refuses private keys. Root `config.js` is the local-development fallback. Never put service-role/secret keys in frontend configuration.
 - Form submissions are stored in the `lesgou-web` Supabase project in Diego's ENV. Visitors can insert form fields only; waitlist and provider submissions remain private. Provider follow-up is manual.
 - Provider contact: WhatsApp +58 424-4500211 and email diegosilva06092001@gmail.com, as the user explicitly provided.
 - Commission-based model for providers. Terms are defined per service type at onboarding.
