@@ -253,8 +253,8 @@
   function paintJoined() {
     if (!joined) return;
     document.querySelectorAll('[data-waitlist]').forEach(a => {
-      a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
-      a.classList.remove('fx-teal'); a.classList.add('fx-joined');
+      // Still a link: the waitlist page shows their sent card instead of an empty form.
+      a.classList.remove('fx-teal', 'fx-ghost'); a.classList.add('fx-joined');
       a.textContent = t('joined');
     });
   }
