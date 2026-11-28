@@ -2,6 +2,8 @@
 
 > Lesgou es una app para organizar viajes en grupo por Venezuela. Reúne hospedaje, traslados, lanchas y ferry, actividades y restaurantes en un solo viaje, y cada persona del grupo elige lo suyo y paga su parte desde su teléfono. Está por lanzar; hoy se puede reservar un lugar en la lista de espera.
 
+Por qué existe: creemos que los mejores recuerdos se hacen en grupo y que nadie debería quedarse en casa porque organizar fue muy complicado. Lo único difícil de un viaje debería ser volver.
+
 Lesgou is an app for planning group trips around Venezuela. Each person in the group picks what they want and pays their own share from their phone. It is about to launch.
 
 ## Qué hace Lesgou

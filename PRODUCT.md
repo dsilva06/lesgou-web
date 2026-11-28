@@ -16,6 +16,12 @@ lesgouapp.com is the pre-launch site for the Lesgou mobile app (Expo app + Larav
 2. Let providers get in touch through a contact form, WhatsApp, or email.
 3. Explain the product honestly while the app is unreleased.
 
+## Why (Golden Circle)
+The site speaks from the why first (Simon Sinek's *Start With Why*): belief, then how, then what.
+- **Why:** We believe the best memories are made together, and nobody should stay home because organizing was too complicated. The only hard part of a trip should be coming home ("Que lo difícil sea volver").
+- **How:** Together (the whole group in one trip), fair (everyone picks and pays only their share), clear (changes are seen before paying).
+- **What:** an app to travel Venezuela as a group, starting with Margarita and Morrocoy.
+
 ## Positioning
 Lesgou connects the whole trip (lodging, flights, transfers, boats, activities, restaurants) in one place, and it is built for travelling **as a group**:
 - Invite people by WhatsApp link or username ("¿Quiénes van?").

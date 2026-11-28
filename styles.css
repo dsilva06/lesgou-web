@@ -133,6 +133,17 @@ section{position:relative}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 
 /* CHAT */
+/* why we exist: belief first, then how, then what */
+.why{padding:clamp(80px,11vw,150px) 0 0}
+.why-head .h-l{margin-top:18px}
+.why-head .lede{margin-top:20px;max-width:52ch}
+.why-how{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.why-how li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;align-items:center}
+.why-how .ico{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(47,191,166,.12);color:var(--teal);align-self:start}
+.why-how b{font-size:1.15rem;letter-spacing:-.01em}
+.why-how p{margin:0;color:var(--soft);line-height:1.5}
+.why-what{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.why-what b{color:var(--text)}
 .chat-sec{padding:clamp(80px,12vw,160px) 0}
 .chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .thread{display:flex;flex-direction:column;gap:10px;max-width:440px}
@@ -360,6 +371,9 @@ section{position:relative}
   .cta-row .fx{width:100%;min-height:58px}
   .bill{margin-top:8px}
 
+  .why{padding-top:56px}
+  .why-how{grid-template-columns:1fr;gap:20px;margin-top:30px}
+  .why-what{margin-top:28px}
   .chat-sec{padding:64px 0 24px}
   .chat-grid{gap:36px}
   .how{padding:0 0 32px}
