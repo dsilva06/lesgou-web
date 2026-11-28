@@ -17,6 +17,13 @@ create table if not exists public.waitlist (
   constraint cedula_only_for_venezuela check ((country = 'VE') = (cedula is not null))
 );
 create unique index if not exists waitlist_email_unique on public.waitlist (lower(email));
+-- One spot per phone and per cédula too. Compare digits only, and drop the
+-- national leading 0 after the country code, so "+58 0412-1234567" and
+-- "+58 4121234567" count as the same number.
+create unique index if not exists waitlist_phone_unique on public.waitlist
+  (regexp_replace(regexp_replace(phone, '^\+?([0-9]+)\s+0*', '\1'), '[^0-9]', '', 'g'));
+create unique index if not exists waitlist_cedula_unique on public.waitlist
+  (regexp_replace(cedula, '[^0-9]', '', 'g')) where cedula is not null;
 
 create table if not exists public.provider_leads (
   id             uuid primary key default gen_random_uuid(),

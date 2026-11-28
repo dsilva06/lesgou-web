@@ -9,8 +9,8 @@
   <meta name="description" content="Únete a la lista de espera de Lesgou. Sé de los primeros en enterarte cuando lancemos.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>
-    // Already on the list on this device: go straight to the site.
-    try { if (localStorage.getItem('lesgou-waitlist')) location.replace('/'); } catch (e) {}
+    // Already on the list on this device: keep the page, but show the sent card instead of the form.
+    try { if (localStorage.getItem('lesgou-waitlist')) document.documentElement.classList.add('wl-joined'); } catch (e) {}
   </script>
   <link rel="preload" as="font" href="/assets/manrope-variable.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -98,6 +98,11 @@
     .card.busy .fields{opacity:.3;filter:blur(2px);transform:scale(.98)}
     .card.busy .done,.card.paid .done{opacity:1}
     .card.paid .fields,.card.paid .card-head{visibility:hidden}
+    .wl-joined .card:not(.paid) .fields,.wl-joined .card:not(.paid) .card-head{visibility:hidden}
+    .ok-home{display:none;margin-top:24px}
+    .card.is-back .ok-go{display:none}
+    .card.is-back .ok-home{display:inline-flex}
+    .card.is-back .done{pointer-events:auto}
     /* success: ring, then the message settles in line by line */
     .done{padding:32px 24px}
     .done .ring{width:104px;height:104px;margin:0 auto}
@@ -107,7 +112,7 @@
     .card.paid .ok-msg>*{opacity:1;transform:none}
     .card.paid .ok-msg>:nth-child(1){transition-delay:.85s}.card.paid .ok-msg>:nth-child(2){transition-delay:.93s}
     .card.paid .ok-msg>:nth-child(3){transition-delay:1.01s}.card.paid .ok-msg>:nth-child(4){transition-delay:1.09s}
-    .card.paid .ok-msg>:nth-child(5){transition-delay:1.17s}
+    .card.paid .ok-msg>:nth-child(5),.card.paid .ok-msg>:nth-child(6){transition-delay:1.17s}
     .ok-chip{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(47,191,166,.14);color:var(--teal-hi);font-size:.78rem;font-weight:750}
     .ok-chip .icon{width:14px;height:14px}
     .done h2{font-size:clamp(1.75rem,6.4vw,2.15rem);line-height:1.1;letter-spacing:-.03em;margin:12px 0 8px;text-wrap:balance}
@@ -198,9 +203,10 @@
       <div class="ok-msg">
         <span class="ok-chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Spot reserved">Lugar reservado</span></span>
         <h2 id="okTitle"></h2>
-        <p data-en="You're on the list. We'll tell you first when we launch.">Ya estás en la lista. Te avisamos primero cuando lancemos.</p>
+        <p id="okLine" data-en="You're on the list. We'll tell you first when we launch.">Ya estás en la lista. Te avisamos primero cuando lancemos.</p>
         <p class="ok-mail"><span data-en="We'll write to">Te escribiremos a</span><b id="okEm"></b></p>
         <div class="ok-go"><div class="bar-go"><i></i></div><small data-en="Taking you to Lesgou…">Te llevamos a conocer Lesgou…</small></div>
+        <a class="fx fx-teal ok-home" href="/"><span data-en="Explore Lesgou">Conocer Lesgou</span> <span class="knob"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </form>
@@ -219,8 +225,16 @@
     const headers = { apikey: supa.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
     if (supa.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${supa.anonKey}`; // legacy JWT anon key
     return fetch(`${supa.url.replace(/\/$/, '')}/rest/v1/waitlist`, { method: 'POST', headers, body: JSON.stringify(row) })
-      // 409: this email is already on the list, which is the outcome the visitor wanted.
-      .then(r => { if (!r.ok && r.status !== 409) throw new Error(String(r.status)); return { created: r.status !== 409 }; });
+      .then(async r => {
+        if (r.ok) return { created: true };
+        // 409: a unique field (email, phone or cédula) is already on the list. The index name says which.
+        if (r.status === 409) {
+          const body = await r.text().catch(() => '');
+          const field = /phone/.test(body) ? 'ph' : /cedula/.test(body) ? 'ci' : 'em';
+          throw Object.assign(new Error('duplicate'), { duplicate: field });
+        }
+        throw new Error(String(r.status));
+      });
   }
   const KEY = 'lesgou-waitlist';
   document.documentElement.classList.add('js');
@@ -228,8 +242,8 @@
   const origen = new URLSearchParams(location.search).get('origen') || 'directo';
 
   const S = {
-    es: { toggle: 'EN', label: 'Cambiar idioma a inglés', title: 'Lista de espera · Lesgou', fields: 'Completa todos los campos para entrar en la lista.', email: 'Revisa tu correo, parece que le falta algo.', send: 'No pudimos guardar tu lugar. Inténtalo de nuevo.', ok: n => `Listo, ${n}.` },
-    en: { toggle: 'ES', label: 'Switch language to Spanish', title: 'Lesgou waitlist', fields: 'Fill in every field to join the waitlist.', email: 'Check your email, something seems to be missing.', send: "We couldn't save your spot. Please try again.", ok: n => `Done, ${n}.` }
+    es: { toggle: 'EN', label: 'Cambiar idioma a inglés', title: 'Lista de espera · Lesgou', fields: 'Completa todos los campos para entrar en la lista.', email: 'Revisa tu correo, parece que le falta algo.', send: 'No pudimos guardar tu lugar. Inténtalo de nuevo.', ok: n => `Listo, ${n}.`, back: n => n ? `Ya estás en la lista, ${n}.` : 'Ya estás en la lista.', backLine: 'Tu lugar está guardado. Te avisamos primero cuando lancemos.', phone: 'Revisa tu teléfono, parece incompleto.', ced: 'Revisa tu cédula: solo números, de 5 a 10 dígitos.', dup: { em: 'Este correo ya está en la lista.', ph: 'Este teléfono ya está registrado en la lista.', ci: 'Esta cédula ya está registrada en la lista.' } },
+    en: { toggle: 'ES', label: 'Switch language to Spanish', title: 'Lesgou waitlist', fields: 'Fill in every field to join the waitlist.', email: 'Check your email, something seems to be missing.', send: "We couldn't save your spot. Please try again.", ok: n => `Done, ${n}.`, back: n => n ? `You're already on the list, ${n}.` : "You're already on the list.", backLine: "Your spot is saved. We'll tell you first when we launch.", phone: 'Check your phone number, it looks incomplete.', ced: 'Check your cédula: numbers only, 5 to 10 digits.', dup: { em: 'This email is already on the list.', ph: 'This phone number is already on the list.', ci: 'This cédula is already on the list.' } }
   };
   let lang = 'es', onLang = () => {};
   const orig = { h: new WeakMap(), a: new WeakMap(), p: new WeakMap() };
@@ -369,6 +383,18 @@
     if (first) { first.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); first.focus({ preventScroll: true }); }
   }
 
+  // Someone who already joined on this device sees their sent card, not an empty form to send again.
+  let already = null;
+  try { already = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (already) {
+    const paintBack = () => { document.getElementById('okTitle').textContent = S[lang].back(already.fn || ''); document.getElementById('okLine').textContent = S[lang].backLine; };
+    const okEm = document.getElementById('okEm');
+    if (already.em) okEm.textContent = already.em; else okEm.closest('.ok-mail').hidden = true;
+    form.querySelector('.fields').inert = true;
+    form.classList.add('paid', 'is-back');
+    paintBack(); const prevLang = onLang; onLang = () => { prevLang(); paintBack(); };
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (form.classList.contains('busy') || form.classList.contains('paid')) return;
@@ -377,8 +403,12 @@
     const missing = ['country', 'fn', 'ln', 'em', 'ph'].concat(ve ? ['ci'] : []).filter(id => !v(id));
     if (missing.length) { err.textContent = S[lang].fields; markMissing(missing); return; }
     if (!/^\S+@\S+\.\S+$/.test(v('em'))) { err.textContent = S[lang].email; markMissing(['em']); return; }
+    // Same number however it is typed: digits only, without the national leading 0.
+    const phoneDigits = v('ph').replace(/\D/g, '').replace(/^0+/, ''), ciDigits = v('ci').replace(/\D/g, '');
+    if (phoneDigits.length < 6) { err.textContent = S[lang].phone; markMissing(['ph']); return; }
+    if (ve && !/^[0-9]{5,10}$/.test(ciDigits)) { err.textContent = S[lang].ced; markMissing(['ci']); return; }
     err.textContent = '';
-    const data = { pais: v('country'), nombre: v('fn'), apellido: v('ln'), correo: v('em'), telefono: document.getElementById('pp').textContent + ' ' + v('ph'), cedula: ve ? v('cit') + '-' + v('ci') : '', origen, idioma: lang };
+    const data = { pais: v('country'), nombre: v('fn'), apellido: v('ln'), correo: v('em').toLowerCase(), telefono: document.getElementById('pp').textContent + ' ' + phoneDigits, cedula: ve ? v('cit') + '-' + ciDigits : '', origen, idioma: lang };
     const sending = saveSignup({
       country: data.pais, first_name: data.nombre, last_name: data.apellido, email: data.correo,
       phone: data.telefono, cedula: data.cedula || null, source: origen.slice(0, 60), language: lang
@@ -394,9 +424,13 @@
       document.getElementById('okEm').textContent = data.correo;
       form.classList.remove('busy'); form.classList.add('paid');
       if (navigator.vibrate) navigator.vibrate(12);
-      try { localStorage.setItem(KEY, JSON.stringify({ fn: data.nombre, origen })); } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ fn: data.nombre, em: data.correo, origen })); } catch (e) {}
       setTimeout(() => { location.href = '/'; }, reduce ? 2600 : 3800);
-    }).catch(e => { console.error('[lesgou] waitlist:', e.message); form.classList.remove('busy'); err.textContent = S[lang].send; });
+    }).catch(e => {
+      form.classList.remove('busy');
+      if (e.duplicate) { err.textContent = S[lang].dup[e.duplicate]; markMissing([e.duplicate]); return; }
+      console.error('[lesgou] waitlist:', e.message); err.textContent = S[lang].send;
+    });
   });
 })();
 </script>
