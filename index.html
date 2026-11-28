@@ -60,6 +60,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
 </svg>
 
 <header class="bar">
@@ -257,7 +258,7 @@
       <button type="button" class="pf-head" id="ptoggle" aria-expanded="false" aria-controls="pcol"><span class="pf-ht"><b id="pf-title" data-en="Join Lesgou">Súmate a Lesgou</b><small data-en="Do you offer a tourism service? It takes 2 minutes.">¿Ofreces un servicio turístico? Toma 2 minutos.</small></span><span class="pf-chev" aria-hidden="true"><svg class="icon"><use href="#i-down"/></svg></span></button>
 
       <div class="pcol" id="pcol"><div id="pinner"><div class="pfields">
-      <p class="pf-sub" id="pf-sub" data-en="What do you offer? Pick all that apply.">¿Qué ofreces? Elige todo lo que aplique.</p>
+      <p class="pf-sub" id="pf-sub"><span class="ico" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span><span data-en="What do you offer? Pick all that apply.">¿Qué ofreces? Elige todo lo que aplique.</span></p>
       <div class="tiles" role="group" aria-labelledby="pf-sub">
         <label class="tile"><input type="checkbox" name="tipo" value="Hotel"><span><svg class="icon"><use href="#i-bed"/></svg>Hotel</span></label>
         <label class="tile"><input type="checkbox" name="tipo" value="Posada"><span><svg class="icon"><use href="#i-home"/></svg>Posada</span></label>
@@ -278,7 +279,7 @@
         <div class="field-row"><span class="ico"><svg class="icon"><use href="#i-phone"/></svg></span><div class="fi"><label for="pPh" data-en="Phone or WhatsApp">Teléfono o WhatsApp</label><div class="phone-in"><select id="pPp" aria-label="Código de país" data-en-aria="Country code"><option>+58</option><option>+57</option><option>+1</option><option>+34</option><option>+507</option><option>+56</option><option>+54</option></select><input id="pPh" type="tel" autocomplete="tel-national" placeholder="424 000 0000"></div></div></div>
         <div class="field-row"><span class="ico"><svg class="icon"><use href="#i-at"/></svg></span><div class="fi"><label for="pWeb" data-en="Instagram or website (optional)">Instagram o web (opcional)</label><input id="pWeb" placeholder="@tunegocio" data-en-placeholder="@yourbusiness"></div></div>
         <div class="field-row"><span class="ico"><svg class="icon"><use href="#i-note"/></svg></span><div class="fi"><label for="pMsg" data-en="Tell us more (optional)">Cuéntanos más (opcional)</label><textarea id="pMsg" rows="2" placeholder="Capacidad, temporadas, lo que te hace especial" data-en-placeholder="Capacity, seasons, what makes you special"></textarea></div></div>
-        <div class="via"><label id="via-l" data-en="How should we contact you?">¿Cómo prefieres que te contactemos?</label><div class="seg" id="pVia" role="group" aria-labelledby="via-l"><span class="pill"></span><button type="button" data-v="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" data-v="llamada" aria-pressed="false" data-en="Call">Llamada</button><button type="button" data-v="correo" aria-pressed="false" data-en="Email">Correo</button></div></div>
+        <div class="field-row via"><span class="ico"><svg class="icon"><use href="#i-chat"/></svg></span><div class="fi"><label id="via-l" data-en="How should we contact you?">¿Cómo prefieres que te contactemos?</label><div class="seg" id="pVia" role="group" aria-labelledby="via-l"><span class="pill"></span><button type="button" data-v="WhatsApp" aria-pressed="true">WhatsApp</button><button type="button" data-v="llamada" aria-pressed="false" data-en="Call">Llamada</button><button type="button" data-v="correo" aria-pressed="false" data-en="Email">Correo</button></div></div></div>
         <div class="pform-foot">
           <p class="perr" id="perr" role="alert"></p>
           <button class="fx fx-teal" type="submit"><span data-en="Send">Enviar</span> <span class="knob"><svg class="icon"><use href="#i-arrow"/></svg></span></button>

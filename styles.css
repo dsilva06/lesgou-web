@@ -255,7 +255,8 @@ section{position:relative}
 .pf-chev .icon{width:22px;height:22px}
 .pf-head:hover .pf-chev{transform:translateY(2px)}
 .pform.open .pf-chev{transform:rotate(180deg);background:var(--teal);color:var(--teal-ink)}
-.pf-sub{padding:16px 20px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;margin:0}
+.pf-sub{display:flex;align-items:center;gap:14px;padding:12px 18px 10px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;font-weight:650;margin:0}
+.pf-sub .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(47,191,166,.12);color:var(--teal);flex:none}
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 16px 16px}
 .tile{position:relative;cursor:pointer;margin:0}
 .tile input{position:absolute;opacity:0;width:1px;height:1px}
@@ -282,7 +283,7 @@ section{position:relative}
 .field-row:focus-within{background:rgba(47,191,166,.06)}
 .field-row:focus-within .ico{background:var(--teal);color:var(--teal-ink)}
 .phone-in{display:flex;align-items:center;gap:8px}
-.via{padding:14px 18px;border-top:1px solid var(--line)}
+.via{padding:14px 18px}.via .fi{text-align:left}
 .via label{display:block;font-size:.75rem;font-weight:750;color:var(--muted);margin-bottom:8px}
 .via .seg{width:100%}
 .pform-foot{padding:16px 18px 20px;border-top:1px solid var(--line)}
