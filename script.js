@@ -111,7 +111,7 @@
   } else bar.classList.add('cta-on');
 
   /* ---------------- the belief lights up word by word as it is read ---------------- */
-  const lits = [...document.querySelectorAll('.lit')];
+  const lits = [...document.querySelectorAll('.lit')], gather = document.querySelector('.gather');
   function paintLit() {
     lits.forEach(el => {
       const r = el.getBoundingClientRect(), vh = innerHeight;
@@ -119,6 +119,12 @@
       const words = el.children, n = Math.ceil(p * words.length);
       for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
     });
+    if (gather) {
+      const r = gather.getBoundingClientRect(), vh = innerHeight;
+      const g = reduce ? 1 : Math.min(1, Math.max(0, (vh * .96 - r.top) / (vh * .5)));
+      gather.style.setProperty('--g', (1 - Math.pow(1 - g, 3)).toFixed(3));
+      gather.classList.toggle('together', g === 1);
+    }
   }
   function splitLit() {
     lits.forEach(el => {

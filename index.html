@@ -90,14 +90,37 @@
       <a class="fx fx-ghost" href="#como" data-en="How it works">Así funciona</a>
     </div>
   </div>
-  <a class="hero-cue" href="#porque" aria-label="Sigue bajando" data-en-aria="Keep scrolling"><svg class="icon"><use href="#i-down"/></svg></a>
+  <aside class="bill sheet rv" aria-label="Ejemplo de cuentas del viaje" data-en-aria="Example trip bill">
+    <div class="bill-head"><b data-en="Trip bill">Cuentas del viaje</b><span class="example" data-en="EXAMPLE">EJEMPLO</span></div>
+    <div class="bill-total">
+      <div class="big tabnum">USD <span id="tot">0</span></div>
+      <small data-en="Margarita Island · Fri 17 – Sun 19">Isla de Margarita · Vie 17 – Dom 19</small>
+      <div class="bar-prog"><i id="prog"></i></div>
+    </div>
+    <div class="bill-people">
+      <div><div class="q" data-en="How many are going?">¿Cuántos van?</div><div class="avas" id="avas" style="margin-top:8px"></div></div>
+      <div class="step"><button type="button" id="minus" aria-label="Una persona menos" data-en-aria="One person less"><svg class="icon"><use href="#i-minus"/></svg></button><output id="n" aria-live="polite">4</output><button type="button" class="plus" id="plus" aria-label="Una persona más" data-en-aria="One more person"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+    </div>
+    <div id="items">
+      <div class="row"><span class="ico"><svg class="icon"><use href="#i-plane"/></svg></span><div class="t"><b data-en="Round-trip flights">Vuelos ida y vuelta</b><small>Caracas – Porlamar</small></div><span class="amt tabnum" data-i="0"></span></div>
+      <div class="row"><span class="ico"><svg class="icon"><use href="#i-car"/></svg></span><div class="t"><b data-en="Airport transfer">Traslado del aeropuerto</b><small data-en="For the whole group">Para todo el grupo</small></div><span class="amt tabnum" data-i="1"></span></div>
+      <div class="row"><span class="ico"><svg class="icon"><use href="#i-bed"/></svg></span><div class="t"><b data-en="Beachfront posada">Posada frente al mar</b><small data-en="2 nights · breakfast">2 noches · desayuno</small></div><span class="amt tabnum" data-i="2"></span></div>
+      <div class="row"><span class="ico"><svg class="icon"><use href="#i-car"/></svg></span><div class="t"><b data-en="Driver for the day">Chofer por día</b><small data-en="Sat 18 · 8 h">Sáb 18 · 8 h</small></div><span class="amt tabnum" data-i="3"></span></div>
+      <div class="row"><span class="ico"><svg class="icon"><use href="#i-boat"/></svg></span><div class="t"><b data-en="Boat to the cays">Lancha a los cayos</b><small data-en="Sun 19 · half day">Dom 19 · medio día</small></div><span class="amt tabnum" data-i="4"></span></div>
+    </div>
+    <div class="bill-foot">
+      <div><small data-en="Each person pays">Cada quien paga</small><div class="pp tabnum">USD <span id="pp">0</span></div></div>
+      <span class="chip ok"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg><span data-en="Nothing is charged until you pay">Nada se cobra hasta que pagues</span></span>
+    </div>
+  </aside>
 
 </section>
 
 <!-- Golden circle, in order: the belief (why), the problem it answers, how we do it, what Lesgou is. -->
 <section class="wrap why" id="porque" aria-labelledby="why-title">
   <div class="why-head">
-    <h2 class="h-l rv" id="why-title" data-en="The best memories<br>are made together.">Los mejores recuerdos<br>se hacen en grupo.</h2>
+    <h2 class="h-l rv" id="why-title" data-en="The best memories<br> are made <span class='teal'>together.</span>">Los mejores recuerdos<br> se hacen <span class="teal">en grupo.</span></h2>
+    <div class="gather" aria-hidden="true"><span class="ava a">D</span><span class="ava b">A</span><span class="ava c">L</span><span class="ava d">C</span><span class="ava e">S</span><span class="ava f">M</span><span class="chip ok gather-chip" data-en="Everyone's in">Van todos</span></div>
     <p class="lede lit" data-en="But too many plans die in the group chat. We believe nobody should miss a trip because organizing it was complicated. That's where Lesgou begins.">Pero demasiados planes se quedan en el chat. Creemos que nadie debería perderse un viaje porque organizarlo fue complicado. Ahí empieza Lesgou.</p>
   </div>
 </section>
@@ -120,44 +143,12 @@
   </div>
 </section>
 
-<section class="answer" aria-labelledby="answer-title">
-  <div class="wrap answer-grid">
-    <div class="answer-copy rv">
-      <h2 class="h-l" id="answer-title" data-en="How much per head? <span class='teal'>Now you know.</span>">¿Cuánto sale por cabeza? <span class="teal">Ya lo sabes.</span></h2>
-      <p class="lede" data-en="Add or remove people and watch everyone's share change. One bill, in everyone's hands.">Suma o quita gente y mira cómo cambia la parte de cada uno. Una sola cuenta, a la vista de todos.</p>
-    </div>
-    <aside class="bill sheet rv" aria-label="Ejemplo de cuentas del viaje" data-en-aria="Example trip bill">
-      <div class="bill-head"><b data-en="Trip bill">Cuentas del viaje</b><span class="example" data-en="EXAMPLE">EJEMPLO</span></div>
-      <div class="bill-total">
-        <div class="big tabnum">USD <span id="tot">0</span></div>
-        <small data-en="Margarita Island · Fri 17 – Sun 19">Isla de Margarita · Vie 17 – Dom 19</small>
-        <div class="bar-prog"><i id="prog"></i></div>
-      </div>
-      <div class="bill-people">
-        <div><div class="q" data-en="How many are going?">¿Cuántos van?</div><div class="avas" id="avas" style="margin-top:8px"></div></div>
-        <div class="step"><button type="button" id="minus" aria-label="Una persona menos" data-en-aria="One person less"><svg class="icon"><use href="#i-minus"/></svg></button><output id="n" aria-live="polite">4</output><button type="button" class="plus" id="plus" aria-label="Una persona más" data-en-aria="One more person"><svg class="icon"><use href="#i-plus"/></svg></button></div>
-      </div>
-      <div id="items">
-        <div class="row"><span class="ico"><svg class="icon"><use href="#i-plane"/></svg></span><div class="t"><b data-en="Round-trip flights">Vuelos ida y vuelta</b><small>Caracas – Porlamar</small></div><span class="amt tabnum" data-i="0"></span></div>
-        <div class="row"><span class="ico"><svg class="icon"><use href="#i-car"/></svg></span><div class="t"><b data-en="Airport transfer">Traslado del aeropuerto</b><small data-en="For the whole group">Para todo el grupo</small></div><span class="amt tabnum" data-i="1"></span></div>
-        <div class="row"><span class="ico"><svg class="icon"><use href="#i-bed"/></svg></span><div class="t"><b data-en="Beachfront posada">Posada frente al mar</b><small data-en="2 nights · breakfast">2 noches · desayuno</small></div><span class="amt tabnum" data-i="2"></span></div>
-        <div class="row"><span class="ico"><svg class="icon"><use href="#i-car"/></svg></span><div class="t"><b data-en="Driver for the day">Chofer por día</b><small data-en="Sat 18 · 8 h">Sáb 18 · 8 h</small></div><span class="amt tabnum" data-i="3"></span></div>
-        <div class="row"><span class="ico"><svg class="icon"><use href="#i-boat"/></svg></span><div class="t"><b data-en="Boat to the cays">Lancha a los cayos</b><small data-en="Sun 19 · half day">Dom 19 · medio día</small></div><span class="amt tabnum" data-i="4"></span></div>
-      </div>
-      <div class="bill-foot">
-        <div><small data-en="Each person pays">Cada quien paga</small><div class="pp tabnum">USD <span id="pp">0</span></div></div>
-        <span class="chip ok"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg><span data-en="Nothing is charged until you pay">Nada se cobra hasta que pagues</span></span>
-      </div>
-    </aside>
-  </div>
-</section>
-
 <section class="wrap pillars" aria-label="Cómo lo hacemos" data-en-aria="How we do it">
   <p class="why-what rv" data-en="That's how Lesgou was born: <b>the way to travel Venezuela as a group.</b> We start with Margarita and Morrocoy.">Así nace Lesgou: <b>la forma de viajar en grupo por Venezuela.</b> Empezamos por Margarita y Morrocoy.</p>
-  <ul class="why-how rv">
-    <li><span class="ico"><svg class="icon"><use href="#i-users"/></svg></span><b data-en="Together">Juntos</b><p data-en="Your whole group in one trip. Nobody is left out of the plan.">Todo tu grupo en un mismo viaje. Nadie se queda fuera del plan.</p></li>
-    <li><span class="ico"><svg class="icon"><use href="#i-check"/></svg></span><b data-en="Fair">Justo</b><p data-en="Everyone pays their own share. Nobody covers more than they should.">Cada quien paga lo suyo. Nadie pone de más.</p></li>
-    <li><span class="ico"><svg class="icon"><use href="#i-bell"/></svg></span><b data-en="Clear">Claro</b><p data-en="If something changes, everyone knows before paying.">Si algo cambia, todos lo saben antes de pagar.</p></li>
+  <ul class="why-how">
+    <li class="rv"><b data-en="Together.">Juntos.</b><p data-en="Your whole group in one trip. Nobody is left out of the plan.">Todo tu grupo en un mismo viaje. Nadie se queda fuera del plan.</p></li>
+    <li class="rv"><b data-en="Fair.">Justo.</b><p data-en="Everyone pays their own share. Nobody covers more than they should.">Cada quien paga lo suyo. Nadie pone de más.</p></li>
+    <li class="rv"><b data-en="Clear.">Claro.</b><p data-en="If something changes, everyone knows before paying.">Si algo cambia, todos lo saben antes de pagar.</p></li>
   </ul>
 </section>
 
@@ -286,6 +277,7 @@
 </section>
 
 <section class="close" aria-labelledby="close-title">
+  <div class="close-bg"><img src="/assets/margarita.webp" alt="" loading="lazy" width="1600" height="1067"></div>
   <div class="wrap">
     <h2 class="mega rv" id="close-title" data-en="Let the hard part<br><span class='teal'>be coming home.</span>">Que lo difícil<br><span class="teal">sea volver.</span></h2>
     <div class="cta-row rv"><a class="fx fx-teal" data-waitlist="web-cierre" href="/lista-de-espera/?origen=web-cierre"><span data-en="Be first. Reserve your spot">Llega primero. Reserva tu lugar</span> <span class="knob"><svg class="icon"><use href="#i-arrow"/></svg></span></a></div>
