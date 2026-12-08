@@ -78,8 +78,10 @@
     setMeta('meta[property="og:title"]', t('ogTitle'));
     setMeta('meta[property="og:description"]', t('ogDescription'));
     setMeta('meta[property="og:locale"]', t('locale'));
-    const toggle = document.querySelector('.language-toggle');
-    if (toggle) { toggle.textContent = t('toggle'); toggle.setAttribute('aria-label', t('toggleLabel')); toggle.setAttribute('aria-pressed', String(en)); }
+    document.querySelectorAll('.language-toggle').forEach(toggle => {
+      toggle.textContent = toggle.classList.contains('nav-lang') ? (en ? 'Español' : 'English') : t('toggle');
+      toggle.setAttribute('aria-label', t('toggleLabel')); toggle.setAttribute('aria-pressed', String(en));
+    });
     const year = document.getElementById('year'); if (year) year.textContent = String(new Date().getFullYear());
     try { localStorage.setItem('lesgou-language', lang); } catch (e) { /* private mode */ }
     langListeners.forEach(fn => fn());
@@ -89,6 +91,46 @@
   const bar = document.querySelector('.bar');
   const onScroll = () => bar && bar.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Phones: the section links live in a sheet under the bar.
+  const menuBtn = document.querySelector('.menu-btn');
+  const setMenu = open => { bar.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', () => setMenu(!bar.classList.contains('menu-open')));
+  document.getElementById('nav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
+
+  // The waitlist button rides in the bar whenever no other waitlist button is on screen.
+  if ('IntersectionObserver' in window) {
+    const onScreen = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+      bar.classList.toggle('cta-on', !onScreen.size);
+    }, { rootMargin: '-64px 0px 0px 0px' });
+    document.querySelectorAll('main [data-waitlist]').forEach(a => io.observe(a));
+  } else bar.classList.add('cta-on');
+
+  /* ---------------- the belief lights up word by word as it is read ---------------- */
+  const lits = [...document.querySelectorAll('.lit')];
+  function paintLit() {
+    lits.forEach(el => {
+      const r = el.getBoundingClientRect(), vh = innerHeight;
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .88 - r.top) / (vh * .42 + r.height)));
+      const words = el.children, n = Math.ceil(p * words.length);
+      for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+    });
+  }
+  function splitLit() {
+    lits.forEach(el => {
+      const words = el.textContent.trim().split(/\s+/); el.textContent = '';
+      words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.append(s, i < words.length - 1 ? ' ' : ''); });
+    });
+    paintLit();
+  }
+  let litFrame = 0;
+  const queueLit = () => { if (!litFrame) litFrame = requestAnimationFrame(() => { litFrame = 0; paintLit(); }); };
+  addEventListener('scroll', queueLit, { passive: true }); addEventListener('resize', queueLit);
+  langListeners.push(splitLit);
 
   /* ---------------- fidget controls ---------------- */
   const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
@@ -310,7 +352,7 @@
 
   /* ---------------- language ---------------- */
   langListeners.push(paintJoined, () => paintBill(true), luis);
-  document.querySelector('.language-toggle').addEventListener('click', () => setLanguage(lang === 'en' ? 'es' : 'en'));
+  document.querySelectorAll('.language-toggle').forEach(b => b.addEventListener('click', () => setLanguage(lang === 'en' ? 'es' : 'en')));
   let stored = null;
   try { stored = localStorage.getItem('lesgou-language'); } catch (e) { /* private mode */ }
   setLanguage(stored || 'es');
